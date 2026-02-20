@@ -8,6 +8,7 @@ console.log("GITHUB_ACTOR:", process.env.GITHUB_ACTOR);
 console.log("GITHUB_REF:", process.env.GITHUB_REF);
 console.log("GITHUB_EVENT_NAME:", process.env.GITHUB_EVENT_NAME);
 
+
 console.log("\n===== REPO NAME EXTRACTED ======");
 
 const [owner, repo] = process.env.GITHUB_REPOSITORY.split("/");
@@ -27,6 +28,11 @@ if (eventPath && fs.existsSync(eventPath)) {
     console.log("PR Author:", eventData.pull_request.user.login);
     console.log("Source Branch:", eventData.pull_request.head.ref);
     console.log("Target Branch:", eventData.pull_request.base.ref);
+    console.log(
+        "Source Branch SHA (actual PR commit):",
+        eventData.pull_request.head.sha
+      );
+    console.log("Repo ID:", eventData.repository.id);
   } else {
     console.log("No pull_request object found.");
   }
