@@ -23,7 +23,7 @@ jobs:
 
       # Example of passing values that are NOT auto-exposed
       - name: Run test script
-        run: node src/main/resources/script.js
+        run: node randomuserprofilefetcher/src/main/resources/script.js
         env:
           # Passing PR title manually (not auto env)
           PR_TITLE_FROM_WORKFLOW: ${{ github.event.pull_request.title }}
