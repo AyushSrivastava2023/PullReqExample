@@ -8,7 +8,7 @@ console.log("GITHUB_ACTOR:", process.env.GITHUB_ACTOR);
 console.log("GITHUB_REF:", process.env.GITHUB_REF);
 console.log("GITHUB_EVENT_NAME:", process.env.GITHUB_EVENT_NAME);
 
-console.log("\n===== REPO NAME EXTRACTED =====");
+console.log("\n===== REPO NAME EXTRACTED ======");
 
 const [owner, repo] = process.env.GITHUB_REPOSITORY.split("/");
 console.log("Owner:", owner);
