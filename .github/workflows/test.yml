@@ -1,0 +1,35 @@
+name: Test GitHub Context Access
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+jobs:
+  test-context:
+    runs-on: ubuntu-latest
+
+    # Add repository variable usage example
+    env:
+      CUSTOM_FROM_WORKFLOW: "HelloFromWorkflow"
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      # Example of passing values that are NOT auto-exposed
+      - name: Run test script
+        run: node src/main/resources/script.js
+        env:
+          # Passing PR title manually (not auto env)
+          PR_TITLE_FROM_WORKFLOW: ${{ github.event.pull_request.title }}
+
+          # Passing custom project id (not built-in)
+          PROJECT_ID: "A123"
+
+          # Passing explicit PR number (for comparison test)
+          PR_NUMBER_FROM_WORKFLOW: ${{ github.event.pull_request.number }}
